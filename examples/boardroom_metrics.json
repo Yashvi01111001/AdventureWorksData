@@ -1,0 +1,191 @@
+{
+  "scenario": {
+    "subcategory": "Road Bikes",
+    "price_change_pct": 5.0,
+    "title": "Raise Road Bikes prices by 5%"
+  },
+  "baseline": {
+    "overall": {
+      "units": 81544,
+      "revenue": 18509653.24,
+      "profit": 7856113.1,
+      "margin_pct": 42.44,
+      "average_price": 226.99,
+      "orders": 22534,
+      "customers": 17238
+    },
+    "by_year": {
+      "2016": {
+        "units": 36230,
+        "revenue": 9324203.79,
+        "profit": 3967084.13,
+        "margin_pct": 42.55,
+        "average_price": 257.36,
+        "orders": 10695,
+        "customers": 9133
+      },
+      "2017": {
+        "units": 45314,
+        "revenue": 9185449.45,
+        "profit": 3889028.97,
+        "margin_pct": 42.34,
+        "average_price": 202.71,
+        "orders": 11839,
+        "customers": 10502
+      }
+    },
+    "target_subcategory": {
+      "units": 5072,
+      "revenue": 6414698.83,
+      "profit": 2455330.16,
+      "margin_pct": 38.28,
+      "average_price": 1264.73,
+      "orders": 5072,
+      "customers": 4501
+    },
+    "target_return_rate_pct": 4.4
+  },
+  "simulations": [
+    {
+      "elasticity": 0.0,
+      "volume_change_pct": 0.0,
+      "projected_units": 5072,
+      "projected_revenue": 6735433.77,
+      "projected_profit": 2776065.11,
+      "projected_returned_units": 223,
+      "projected_returned_value": 376927.25,
+      "revenue_delta": 320734.94,
+      "profit_delta": 320734.94
+    },
+    {
+      "elasticity": -0.4,
+      "volume_change_pct": -2.0,
+      "projected_units": 4971,
+      "projected_revenue": 6600725.1,
+      "projected_profit": 2720543.8,
+      "projected_returned_units": 219,
+      "projected_returned_value": 369388.7,
+      "revenue_delta": 186026.27,
+      "profit_delta": 265213.64
+    },
+    {
+      "elasticity": -1.0,
+      "volume_change_pct": -5.0,
+      "projected_units": 4818,
+      "projected_revenue": 6398662.09,
+      "projected_profit": 2637261.85,
+      "projected_returned_units": 212,
+      "projected_returned_value": 358080.88,
+      "revenue_delta": -16036.75,
+      "profit_delta": 181931.69
+    }
+  ],
+  "agents": [
+    {
+      "agent": "CFO",
+      "role": "Margin and profit",
+      "vote": "approve",
+      "vote_reason": "Profit rises under every demand assumption tested.",
+      "claims": [
+        {
+          "stance": "context",
+          "text": "We sold 25.1% more units in 2017 than 2016, yet revenue went from $9,324,204 to $9,185,449. Volume is not our problem \u2014 mix is. Growth is coming from low-price accessories while bike revenue shrinks.",
+          "evidence": {
+            "units_growth_pct": 25.1,
+            "revenue_2016": 9324204,
+            "revenue_2017": 9185449
+          }
+        },
+        {
+          "stance": "for",
+          "text": "Road Bikes is our #2 revenue line ($6,414,699, 5,072 units) but runs at 38.3% margin \u2014 the #2 lowest of 3 bike lines. That gap is exactly where a price move earns its keep.",
+          "evidence": {
+            "revenue": 6414699,
+            "units": 5072,
+            "margin_pct": 38.3,
+            "profit": 2455330
+          }
+        },
+        {
+          "stance": "for",
+          "text": "Under the middle demand assumption (elasticity -0.4), the move adds $265,214 of profit on $186,026 of revenue. Even under the harsh assumption (elasticity -1.0, volume -5.0%), profit still rises $181,932 because unit cost does not move.",
+          "evidence": {
+            "mid_profit_delta": 265214,
+            "harsh_profit_delta": 181932
+          }
+        }
+      ]
+    },
+    {
+      "agent": "Marketing",
+      "role": "Customers and demand",
+      "vote": "approve with conditions",
+      "vote_reason": "Approve if the rise is packaged with visible added value.",
+      "claims": [
+        {
+          "stance": "context",
+          "text": "4,501 distinct customers bought Road Bikes; average income $55,868 versus $57,269 across the customer base. This is a considered purchase, not an impulse buy \u2014 buyers compare, but they also pay for fit and brand.",
+          "evidence": {
+            "buyers": 4501,
+            "buyer_avg_income": 55868,
+            "overall_avg_income": 57269
+          }
+        },
+        {
+          "stance": "caution",
+          "text": "Only about 571 of 5,072 units are repeat purchases by the same customer. We cannot rely on loyalty to absorb a price rise; the case has to be made to new buyers every time, so the rise should land with a visible reason \u2014 fit service, warranty, or bundled accessories.",
+          "evidence": {
+            "repeat_units": 571,
+            "units": 5072
+          }
+        },
+        {
+          "stance": "for",
+          "text": "63% of bike orders already include an accessory, and accessories run at 62.8% margin. Bundle a helmet or bottle cage into the higher price and the customer sees more value while we protect margin.",
+          "evidence": {
+            "attach_rate_pct": 63,
+            "accessories_margin_pct": 62.8
+          }
+        }
+      ]
+    },
+    {
+      "agent": "Supply Chain",
+      "role": "Returns and operations",
+      "vote": "approve with conditions",
+      "vote_reason": "Approve only alongside a funded plan to cut the return rate.",
+      "claims": [
+        {
+          "stance": "against",
+          "text": "Road Bikes has a 4.40% return rate \u2014 rank #1 of 17 subcategories, 223 units worth $358,978 at price. Raising the price of our most-returned line before fixing why it comes back is putting a higher sticker on a known problem.",
+          "evidence": {
+            "return_rate_pct": 4.4,
+            "return_rank": 1,
+            "returned_value": 358978
+          }
+        },
+        {
+          "stance": "caution",
+          "text": "The simulator projects about 219 returned units worth $369,389 under the middle assumption. Every point of return-rate reduction is worth more than it looks, because a returned bike also burns freight, inspection and resale discount \u2014 none of which are in this dataset.",
+          "evidence": {
+            "projected_returned_units": 219,
+            "projected_returned_value": 369389
+          }
+        },
+        {
+          "stance": "context",
+          "text": "Meanwhile the catalogue carries 7 Accessories products, 22 Bikes products, 15 Clothing products, 132 Components products that never sold a single unit in 2016-17. Dead range ties up working capital that could fund a returns-fix programme.",
+          "evidence": {
+            "never_sold": {
+              "Clothing": 15,
+              "Components": 132,
+              "Bikes": 22,
+              "Accessories": 7
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "decision": "Approved with conditions \u2014 Marketing: Approve if the rise is packaged with visible added value. Supply Chain: Approve only alongside a funded plan to cut the return rate."
+}
